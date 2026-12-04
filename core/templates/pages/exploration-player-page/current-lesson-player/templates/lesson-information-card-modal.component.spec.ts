@@ -469,6 +469,54 @@ describe('Lesson Information card modal component', () => {
     expect(componentInstance.isLanguageRTL()).toBe(false);
   });
 
+  it('should apply RTL attributes and classes when current language is RTL', () => {
+    componentInstance.checkpointCount = 2;
+    componentInstance.completedCheckpointsCount = 1;
+    componentInstance.expInfo.thumbnail_icon_url = '/subjects/Math.svg';
+    componentInstance.contributorNames = [];
+    componentInstance.saveProgressMenuIsShown = true;
+    componentInstance.userIsLoggedIn = false;
+    spyOn(
+      componentInstance,
+      'isHackyExpTitleTranslationDisplayed'
+    ).and.returnValue(false);
+    spyOn(
+      componentInstance,
+      'isHackyExpDescTranslationDisplayed'
+    ).and.returnValue(false);
+    const isLanguageRTLSpy = spyOn(
+      i18nLanguageCodeService,
+      'isCurrentLanguageRTL'
+    ).and.returnValue(true);
+
+    fixture.detectChanges();
+
+    const modalCard = fixture.nativeElement.querySelector(
+      '.oppia-lesson-info-card'
+    );
+    const closeButton = fixture.nativeElement.querySelector(
+      '.oppia-close-popover-button'
+    );
+    const saveProgressMenu = fixture.nativeElement.querySelector(
+      '.save-progress-menu'
+    );
+
+    expect(modalCard.getAttribute('dir')).toBe('rtl');
+    expect(
+      closeButton.classList.contains('oppia-close-popover-button-rtl')
+    ).toBe(true);
+    expect(saveProgressMenu.getAttribute('dir')).toBe('rtl');
+
+    isLanguageRTLSpy.and.returnValue(false);
+    fixture.detectChanges();
+
+    expect(modalCard.getAttribute('dir')).toBe('ltr');
+    expect(
+      closeButton.classList.contains('oppia-close-popover-button-rtl')
+    ).toBe(false);
+    expect(saveProgressMenu.getAttribute('dir')).toBe('ltr');
+  });
+
   it('should get exploration tags summary', () => {
     let arrayOfTags = ['tag1', 'tag2'];
 

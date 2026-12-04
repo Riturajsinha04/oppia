@@ -1,4 +1,4 @@
-<mat-card class="oppia-lesson-info-card e2e-test-lesson-info-card">
+<mat-card class="oppia-lesson-info-card e2e-test-lesson-info-card" [dir]="isLanguageRTL() ? 'rtl' : 'ltr'">
   <div [ngStyle]="infoCardBackgroundCss" class="oppia-info-card-logo-thumbnail">
     <img [src]="getStaticImageUrl(infoCardBackgroundImageUrl)"
          class="oppia-info-card-bg-image"
@@ -28,6 +28,7 @@
           Learning Progress
         </h4>
         <div class="progress-bar-container"
+             dir="ltr"
              [ngClass]="{'d-none': checkpointCount === 1, 'multiple-checkpoints-bar': checkpointCount > 1, 'reverse-checkpoint-order': isLanguageRTL()}">
           <div class="lesson-progress-bar"
                [ngClass]="{'reverse-checkpoint-order': isLanguageRTL()}">
@@ -154,7 +155,7 @@
               <span *ngIf="explorationTags.tagsInTooltip.length > 0"
                     class="oppia-info-card-tooltip-more"
                     [ngbTooltip]="explorationTags.tagsInTooltip.join(', ')"
-                    placement="right">
+                    [placement]="isLanguageRTL() ? 'left' : 'right'">
                     {{ 'I18N_PLAYER_PLUS_TAGS' | translate:{ additionalTagNumber: explorationTags.tagsInTooltip.length } }}
               </span>
               <span *ngIf="explorationTags.tagsToShow.length > 0">
@@ -177,7 +178,10 @@
     </div>
   </div>
 </mat-card>
-<button type="button" class="oppia-close-popover-button e2e-test-close-lesson-info-modal-button" (click)="cancel()">
+<button type="button"
+        class="oppia-close-popover-button e2e-test-close-lesson-info-modal-button"
+        [ngClass]="{'oppia-close-popover-button-rtl': isLanguageRTL()}"
+        (click)="cancel()">
   <i class="material-icons md-18">&#xE5CD;</i>
   <span class="oppia-icon-accessibility-label">Close</span>
 </button>
@@ -185,6 +189,7 @@
      class="save-progress-menu-backdrop">
 </div>
 <div class="save-progress-menu"
+     [dir]="isLanguageRTL() ? 'rtl' : 'ltr'"
      *ngIf="saveProgressMenuIsShown && !userIsLoggedIn">
   <h3>{{ 'I18N_SAVE_PROGRESS_TEXT' | translate }}</h3>
   <div class="sign-in-box">
